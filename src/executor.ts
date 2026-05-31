@@ -118,7 +118,9 @@ export default class CodeExecutor extends WorkerEntrypoint {
       const result = await (${code})();
       return { result, err: undefined };
     } catch (err) {
-      return { result: undefined, err: err.message, stack: err.stack };
+      const message = err instanceof Error ? err.message : String(err);
+      const stack = err instanceof Error ? err.stack : undefined;
+      return { result: undefined, err: message, stack };
     }
   }
 }
@@ -162,7 +164,9 @@ export default class SearchExecutor extends WorkerEntrypoint {
       const result = await (${code})();
       return { result, err: undefined };
     } catch (err) {
-      return { result: undefined, err: err.message, stack: err.stack };
+      const message = err instanceof Error ? err.message : String(err);
+      const stack = err instanceof Error ? err.stack : undefined;
+      return { result: undefined, err: message, stack };
     }
   }
 }
